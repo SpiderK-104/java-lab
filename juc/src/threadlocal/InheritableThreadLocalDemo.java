@@ -15,17 +15,16 @@ package threadlocal;
  * 业务里如 MDC 日志 traceId 跨线程池传递，就是用它。
  */
 public class InheritableThreadLocalDemo {
-
     static InheritableThreadLocal<String> context = new InheritableThreadLocal<>();
 
     public static void main(String[] args) throws InterruptedException {
-        // 场景一：普通 new Thread，子线程能继承到父线程的值
+        System.out.println("-----------------场景1: 普通 new Thread，子线程能继承到父线程的值-----------------");
         context.set("父线程的traceId");
         new Thread(() -> {
             System.out.println("子线程继承到的值=" + context.get());
         }).start();
         Thread.sleep(100);
-
+        System.out.println("-----------------场景2:线程池复用线程，继承失效-----------------");
         // 场景二：线程池复用线程，继承失效
         java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(1);
         context.set("任务1的上下文");

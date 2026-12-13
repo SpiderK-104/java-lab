@@ -44,17 +44,29 @@ public class FalseSharingDemo {
     // 两个线程分别狂写 a 和 b，互相使缓存行失效
     static void runBad() throws InterruptedException {
         Bad obj = new Bad();
-        Thread t1 = new Thread(() -> { for (int i = 0; i < LOOP; i++) obj.a = i; });
-        Thread t2 = new Thread(() -> { for (int i = 0; i < LOOP; i++) obj.b = i; });
-        t1.start(); t2.start();
-        t1.join(); t2.join();
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < LOOP; i++) obj.a = i;
+        });
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < LOOP; i++) obj.b = i;
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
     }
 
     static void runGood() throws InterruptedException {
         Good obj = new Good();
-        Thread t1 = new Thread(() -> { for (int i = 0; i < LOOP; i++) obj.a = i; });
-        Thread t2 = new Thread(() -> { for (int i = 0; i < LOOP; i++) obj.b = i; });
-        t1.start(); t2.start();
-        t1.join(); t2.join();
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < LOOP; i++) obj.a = i;
+        });
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < LOOP; i++) obj.b = i;
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
     }
 }
